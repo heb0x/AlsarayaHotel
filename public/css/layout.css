@@ -1,0 +1,221 @@
+/* Unified Navbar (Original index.php Style) & Footer Layout for ALSARAYA HOTEL */
+body.has-site-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+}
+
+header.site-navbar {
+    position: relative !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px 40px !important;
+    background: linear-gradient(135deg, #2e1c1a 0%, #3d2422 100%) !important;
+    border-bottom: 2px solid #d4af37 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    display: block !important;
+}
+
+header.site-navbar .site-navbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5px 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap;
+    gap: 15px;
+    position: relative;
+}
+
+header.site-navbar .site-brand {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0;
+    text-decoration: none !important;
+}
+
+header.site-navbar .site-brand img {
+    width: 85px !important;
+    height: 85px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border: 2px solid #d4af37 !important;
+    background: #fff !important;
+}
+
+header.site-navbar nav.site-nav {
+    display: flex !important;
+    flex-grow: 1 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+header.site-navbar nav.site-nav a.site-nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+    color: #f3e6d4 !important;
+    font-family: 'Tajawal', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    margin: 0 8px !important;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+header.site-navbar nav.site-nav a.site-nav-link i {
+    color: #d4af37;
+    transition: color 0.3s ease;
+}
+
+header.site-navbar nav.site-nav a.site-nav-link:hover {
+    transform: scale(1.12);
+    color: #ffffff !important;
+}
+
+header.site-navbar nav.site-nav a.site-nav-link.active {
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #d4af37 !important;
+    border-radius: 0 !important;
+}
+
+header.site-navbar nav.site-nav a.site-nav-link.active i {
+    color: #d4af37;
+}
+
+header.site-navbar .site-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #f3e6d4;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px 10px;
+    z-index: 1001;
+    transition: all 0.3s;
+}
+
+header.site-navbar .site-menu-toggle:hover {
+    color: #d4af37;
+}
+
+.site-page-main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* Unified Footer */
+footer.site-footer {
+    width: 100% !important;
+    margin-top: auto !important;
+    background: linear-gradient(135deg, #2e1c1a 0%, #3d2422 100%) !important;
+    color: #f3e6d4 !important;
+    border-top: 2px solid #d4af37 !important;
+    padding: 28px 20px 22px !important;
+    text-align: center !important;
+    font-family: 'Tajawal', sans-serif !important;
+}
+
+footer.site-footer .site-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+footer.site-footer .site-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #d4af37;
+    letter-spacing: 0.6px;
+}
+
+footer.site-footer .site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+footer.site-footer .site-footer-links a {
+    color: #f3e6d4 !important;
+    text-decoration: none !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease !important;
+}
+
+footer.site-footer .site-footer-links a:hover {
+    color: #d4af37 !important;
+}
+
+footer.site-footer .site-footer-copy {
+    color: #c8b6a6 !important;
+    font-size: 0.85rem !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 960px) {
+    header.site-navbar {
+        padding: 10px 20px !important;
+    }
+
+    header.site-navbar .site-brand img {
+        width: 65px !important;
+        height: 65px !important;
+    }
+
+    header.site-navbar .site-menu-toggle {
+        display: inline-flex;
+    }
+
+    header.site-navbar .site-navbar-inner {
+        flex-wrap: wrap;
+    }
+
+    header.site-navbar nav.site-nav {
+        display: none !important;
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 12px 0 6px !important;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    header.site-navbar nav.site-nav.open {
+        display: flex !important;
+    }
+
+    header.site-navbar nav.site-nav a.site-nav-link {
+        padding: 10px 16px !important;
+        margin: 2px 0 !important;
+    }
+}

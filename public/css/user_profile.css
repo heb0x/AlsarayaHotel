@@ -1,0 +1,27 @@
+ 
+        :root { --main-blue: #4a2c2a; --light-blue: #3498db; }
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8f9fa; margin: 0; }
+        
+        header { background: var(--main-blue); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; margin-right: 20px; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+        .user-header { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+        .user-avatar { width: 80px; height: 80px; background: var(--light-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+
+        .booking-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); border-right: 5px solid #ddd; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .status-pending { color: #f39c12; background: #fef5e7; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .status-approved { color: #27ae60; background: #eafaf1; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+        .status-rejected { color: #e74c3c; background: #fdedec; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+
+        .price-tag { font-weight: bold; color: var(--main-blue); font-size: 1.2rem; }
+        .logout-btn { color: #ff7675 !important; font-weight: bold; }
+        
+        .total-spent {
+            background: linear-gradient(135deg, #4a2c2a, #2e1c1a);
+            color: #f3e6d4;
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin-right: auto;
+        }
+  

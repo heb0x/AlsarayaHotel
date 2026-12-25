@@ -1,0 +1,492 @@
+* {
+    /* font-family: "Poppins", sans-serif; */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style-type: none;
+}
+
+body {
+    display: flex;
+    font-family: 'Tajawal', sans-serif;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+   
+}
+
+  *:focus {
+            outline: none !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none !important;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5) !important;
+            border-color: #d4af37 !important;
+        }
+        /* إزالة اللون السماوي لمتصفح جوجل كروم عند التعبئة التلقائية */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px #f3e6d4 inset !important;
+            -webkit-text-fill-color: #4a2c2a !important;
+        }
+        .no-extra-messages { display: none; }
+.container {
+    position: relative;
+    width: 850px;
+    height: 550px;
+    background: #fff;
+    margin: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.container h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.container p {
+    font-size: 14.5px;
+    margin: 15px 0;
+}
+
+form {
+    width: 100%;
+}
+
+.form-box {
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-align: center;
+    padding: 40px;
+    z-index: 1;
+    transition: 0.6s ease-in-out 1.2s;
+}
+
+.container.active .form-box { 
+    right: 50%;
+}
+
+.form-box.register {
+    visibility: hidden;
+}
+
+.container.active .form-box.register { 
+    visibility: visible;
+}
+
+.input-box {
+    position: relative;
+    margin: 30px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 13px 50px 13px 20px;
+background: #f3e6d4;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #4a2c2a;
+    font-weight: 500;
+}
+
+.input-box input::placeholder {
+     color: #96806c;
+    font-weight: 400;
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+
+.forgot-link {
+    margin: -15px 0 15px;
+    text-align: right;
+}
+
+.forgot-link a {
+    font-size: 14.5px;
+       color: #4a2c2a;
+}
+
+.btn {
+    width: 100%;
+    height: 48px;
+  background: linear-gradient(135deg, #4a2c2a, #96806c);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #f3e6d4;
+    font-weight: 600;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 18px;
+    border: 2px solid #4a2c2a;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a2c2a;
+    background: #fdfaf6;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+}
+.social-icons a i {
+    font-size: 20px;
+}
+
+.toggle-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.toggle-box::before {
+    content: '';
+    position: absolute;
+    left: -250%;
+    width: 300%;
+    height: 100%;
+   background: linear-gradient(135deg, #4a2c2a,#4a2c2a);
+    border-radius: 150px;
+    z-index: 2;
+    transition: 1.8s ease-in-out;
+}
+
+.container.active .toggle-box::before {
+    left: 50%;
+}
+
+.toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    transition: 0.6s ease-in-out;
+    text-align: center;
+    padding: 40px;
+}
+
+/* التعديل الجديد: عكس الاتجاه */
+/* عند login form تظهر register panel */
+.toggle-panel.toggle-left {
+    left: 0;
+    transition-delay: 1.2s;
+}
+
+/* عند register form تظهر login panel */
+.toggle-panel.toggle-right {
+    right: -50%;
+    transition-delay: 0.6s;
+}
+
+.container.active .toggle-panel.toggle-left {
+    left: -50%;
+    transition-delay: 0.6s;
+}
+
+.container.active .toggle-panel.toggle-right {
+    right: 0;
+    transition-delay: 1.2s;
+}
+
+.toggle-panel h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.toggle-panel p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.toggle-panel .btn {
+    width: 180px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #fff;
+    font-size: 16px;
+}
+
+/* Hover Effects */
+.toggle-box button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+form button:hover {
+    color: #fff;
+  background: linear-gradient(135deg, #4a2c2a, #96806c);
+    border: 2px solid  #2e1c1a;
+    box-shadow: 0 0 15px #4a2c2a;
+    transform: translateY(-2px);
+}
+.social-icons i {
+    color: #4a2c2a;
+    transition: 0.3s;
+}
+
+.social-icons i:hover {
+    color: #2e1c1a;
+}
+
+.social-icons a:hover {
+    box-shadow: 0 0 15px #4a2c2a;
+    border-color: #2e1c1a;
+    transform: translateY(-3px);
+}
+
+.input-box input:focus {
+    border: 2px solid #4a2c2a;
+    background: #f2eadf;
+}
+
+/* إخفاء أزرار الموبايل في Desktop */
+.mobile-switch {
+    display: none;
+}
+
+/* =========================
+   التعديلات على الموبايل فقط (600px وأقل)
+========================= */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        height: auto;
+        min-height: 600px;
+        border-radius: 20px;
+        margin: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .container h1 {
+        font-size: 28px;
+        margin: 8px 0;
+    }
+
+    .container p {
+        font-size: 14px;
+        margin: 12px 0;
+    }
+
+    /* إخفاء toggle panels في الجوال */
+    .toggle-box {
+        display: none;
+    }
+
+    .toggle-box::before {
+        display: none;
+    }
+
+    .toggle-panel {
+        display: none;
+    }
+
+    /* جعل النماذج تظهر بشكل عمودي */
+    .form-box {
+        position: relative;
+        width: 100%;
+        height: auto;
+        right: 0 !important;
+        padding: 30px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 600px;
+    }
+
+    .container.active .form-box {
+        right: 0 !important;
+    }
+
+    /* إظهار النموذج المناسب وإخفاء الآخر */
+    .form-box.register {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease;
+    }
+
+    .container.active .form-box.login {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .container.active .form-box.register {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .form-box.login {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .input-box {
+        margin: 20px 0;
+    }
+
+    .input-box input {
+        padding: 12px 45px 12px 15px;
+        font-size: 15px;
+    }
+
+    .input-box i {
+        right: 15px;
+        font-size: 18px;
+    }
+
+    .btn {
+        height: 46px;
+        font-size: 15px;
+        margin: 10px 0;
+    }
+
+    .social-icons {
+        margin: 15px 0;
+    }
+
+    .social-icons a {
+        padding: 8px;
+        font-size: 22px;
+        margin: 0 6px;
+    }
+
+    .forgot-link {
+        text-align: center;
+        margin: 10px 0 20px;
+    }
+
+    .forgot-link a {
+        font-size: 14px;
+    }
+
+    /* إظهار أزرار التبديل في الجوال */
+    .mobile-switch {
+        display: flex;
+        justify-content: center;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+
+    .mobile-switch .btn {
+        width: 150px;
+        height: 45px;
+        font-size: 14px;
+        background: transparent;
+           color: #4a2c2a;
+        border: 2px solid #2e1c1a;
+    }
+
+    .mobile-switch .btn:hover {
+    background: #4a2c2a;
+    color: white;
+    box-shadow: 0 5px 15px #2e1c1a;
+    }
+}
+
+/* تحسينات للشاشات الأصغر من 400px */
+@media (max-width: 400px) {
+    .container {
+        width: 98%;
+        margin: 10px;
+        border-radius: 15px;
+        min-height: 580px;
+    }
+
+    .form-box {
+        padding: 25px 20px;
+    }
+
+    .container h1 {
+        font-size: 26px;
+    }
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        margin: 0 4px;
+        font-size: 20px;
+    }
+
+    .mobile-switch .btn {
+        width: 140px;
+        height: 42px;
+        font-size: 13px;
+    }
+
+    .input-box input {
+        padding: 11px 40px 11px 12px;
+        font-size: 14px;
+    }
+}
+/* تلميحات كلمة المرور */
+.password-requirements {
+    font-size: 5px;
+    color: #96806c;
+    margin-top: 5px;
+    text-align: right;
+    padding-right: 5px;
+}
+
+.password-requirements ul {
+    list-style: none;
+    padding-right: 0;
+}
+
+.password-requirements li {
+    margin: 3px 0;
+}
+
+.password-requirements .valid {
+    color: #27ae60;
+}
+
+.password-requirements .invalid {
+    color: #e74c3c;
+}

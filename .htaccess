@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /Hotel_/
+
+# توجيه الطلبات إلى المجلدات والملفات الموجودة فعلياً
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# إعادة توجيه أي طلب آخر إلى ملف index.php
+RewriteRule ^(.*)$ index.php [QSA,L]

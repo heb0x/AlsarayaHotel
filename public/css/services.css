@@ -1,0 +1,340 @@
+/* ===== متغيرات الألوان والانتقالات ===== */
+:root {
+    --primary-dark: #4a2c2a;   /* أزرق غامق */
+    --blue-light: #4a2c2a;     /* أزرق أساسي */
+    --blue-soft: #f3e6d4;      /* أزرق خفيف */
+    --accent-gold: #d4af37;
+    --white: #ffffff;
+    --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== إعادة تعيين القيم الأساسية ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* ===== الخطوط والخلفية ===== */
+html, body {
+    font-family: 'Tajawal', sans-serif;
+    background: white;
+    min-height: 100vh;
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* ===== الهيدر ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #4a2c2a;
+    backdrop-filter: blur(15px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    border-bottom: 1px solid #2e1c1a;
+}
+
+
+ 
+    .flip-card-back .service-price i {
+    margin-left: 6px;
+    font-size: 0.85rem;
+    }
+
+    .flip-card-back .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 20px;
+    }
+
+    .flip-card-back h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #f3e6d4;
+    }
+
+    .flip-card-back p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #f3e6d4;
+    margin-bottom: 10px;
+    }
+
+.logo {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    padding: 5px 10px;
+}
+
+nav a:hover {
+    color: var(--accent-gold);
+}
+
+/* ===== عنوان الخدمات ===== */
+.services-header {
+    padding: 35px 5% 25px;
+    text-align: center;
+}
+
+.services-title {
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    color:#4a2c2a;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    display: inline-block;
+}
+
+
+
+/* ===== حاوية الكروت ===== */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px 5%;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+/* ===== الكرت الفردي (Flip Card) ===== */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 350px;
+    perspective: 1000px; /* لإعطاء تأثير 3D */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.flip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== الداخل المتحرك للكرت ===== */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 15px;
+}
+
+/* دوران الكرت عند المرور بالماوس */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+/* ===== واجهتي الكرت ===== */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 15px;
+}
+/* الواجهة الأمامية */
+.flip-card-front {
+    background-color: transparent;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.flip-card-front::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+/* الواجهة الخلفية */
+.flip-card-back {
+    background: linear-gradient(135deg, #4a2c2a, #2e1c1a);
+    transform: rotateY(180deg);
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--blue-light);
+}
+
+.content {
+    text-align: center;
+}
+/* ===== نصوص الكرت ===== */
+.content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #f3e6d4;
+    font-weight: 700;
+}
+
+.content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color:#f3e6d4;
+}
+      /* ستايل إضافي لعرض السعر */
+ .flip-card-back .service-price {
+display: inline-block;
+background: linear-gradient(135deg, #d4af37, #b8960c);
+color: #2e1c1a;
+padding: 6px 16px;
+border-radius: 30px;
+font-weight: bold;
+font-size: 1rem;
+margin-top: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+/* تصميم متجاوب */
+@media (max-width: 1200px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .services-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 12px 4%;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    nav {
+        gap: 10px;
+    }
+    
+    nav a {
+        font-size: 0.85rem;
+        padding: 4px 8px;
+    }
+    
+    .services-header {
+        padding: 120px 20px 30px;
+    }
+    
+    .services-title {
+        font-size: 2.2rem;
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    
+    .flip-card {
+        height: 300px;
+    }
+    
+    .content h2 {
+        font-size: 1.6rem;
+    }
+    
+    .content p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    
+    .logo {
+        font-size: 0.85rem;
+    }
+    
+    nav a {
+        font-size: 0.8rem;
+        padding: 4px 6px;
+    }
+  
+    .services-title {
+        font-size: 1.8rem;
+    }
+    
+    .flip-card {
+        height: 280px;
+    }
+    
+    .content h2 {
+        font-size: 1.4rem;
+    }
+    
+    .content p {
+        font-size: 0.9rem;
+    }
+}
+
+/* أنيميشن بسيطة */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.services-header {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.flip-card {
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.flip-card:nth-child(2) { animation-delay: 0.1s; }
+.flip-card:nth-child(3) { animation-delay: 0.2s; }
+.flip-card:nth-child(4) { animation-delay: 0.3s; }
+.flip-card:nth-child(5) { animation-delay: 0.4s; }
+.flip-card:nth-child(6) { animation-delay: 0.5s; }
+ /* ستايل إضافي لعرض السعر */
+    .flip-card-back .service-price {
+        display: inline-block;
+        background: linear-gradient(135deg, #d4af37, #b8960c);
+        color: #2e1c1a;
+        padding: 6px 16px;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 1rem;
+        margin-top: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }

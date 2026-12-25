@@ -1,0 +1,406 @@
+﻿/* ========================
+   تعريف المتغيرات العامة للصفحة
+   ======================== */
+:root {
+    --primary-dark: #0f2a44;   /* أزرق غامق */
+    --blue-light: #4a2c2a;     /* أزرق فاتح */
+    --blue-soft: #f3e6d4;      /* أزرق خفيف */
+    --accent-gold: #d4af37;
+    --white: #ffffff;
+    --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================
+   قاعدة شاملة لكل العناصر
+   ======================== */
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; /* لضمان احتساب الحواف padding/border داخل حجم العنصر */
+}
+
+/* ========================
+   إعدادات عامة للصفحة
+   ======================== */
+body {
+background: white;
+    background-attachment: fixed; /* الخلفية ثابتة عند التمرير */
+    font-family: 'Tajawal', sans-serif; /* الخط العام */
+    color: var(--white); /* لون الخط */
+    overflow-x: hidden; /* منع التمرير الأفقي */
+    line-height: 1.5; /* ارتفاع الأسطر */
+}
+
+/* ========================
+   الهيدر
+   ======================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%; /* مسافة من الأعلى والأسفل واليمن واليسار */
+    background: rgba(255, 255, 255, 0.1); /* خلفية شبه شفافة */
+    background-color: #4a2c2a;
+    backdrop-filter: blur(15px); /* تأثير الضبابية خلف الهيدر */
+    -webkit-backdrop-filter: blur(15px);
+    position: fixed; /* يبقى في أعلى الصفحة */
+    width: 100%;
+    top: 0;
+    z-index: 2000; /* يضمن أن الهيدر فوق باقي العناصر */
+    border-bottom: 1px solid rgba(255,255,255,0.1); /* خط أسفل الهيدر */
+}
+ /* ستايل إضافي لعرض الأسعار */
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+        }
+        .new-price {
+            color: #d4af37;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .discount-badge {
+            background: #e74c3c;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+.logo {
+    font-weight: 900; 
+    font-size: 1.4rem; 
+    color: white;
+        font-family: 'Tajawal', sans-serif;
+
+   
+}
+
+nav a { 
+    color: var(--white); 
+    text-decoration: none; 
+    margin-right: 20px; 
+    font-size: 0.9rem; 
+    transition: 0.3s; /* تأثير سلس عند المرور */
+}
+
+nav a:hover {
+    color: var(--accent-gold); /* تغيير اللون عند المرور */
+}
+
+/* ========================
+   الهيكل الرئيسي للصفحة
+   ======================== */
+.wrapper { 
+    width: 100%; 
+    padding-top: 80px; /* تعويض مساحة الهيدر */
+}
+
+.section-title {
+    text-align: center; 
+    margin: 50px 0; 
+    font-size: clamp(1.8rem, 4vw, 2.8rem); /* حجم متجاوب */
+    font-weight: 500; 
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3); /* ظل للنص */
+    color: #4a2c2a;
+}
+
+/* ========================
+   كروت العروض (Hero)
+   ======================== */
+.offers-container {
+    display: flex;
+    width: 80%;
+    height: 500px; /* ارتفاع افتراضي */
+    justify-content: center;
+    align-content: center;
+    padding: 50px 0;
+    overflow: visible;
+    position: relative;
+    right: 10%; /* تحريك الحاوية قليلاً لليمين */
+}
+
+.offer-card {
+    flex: 1; /* يشارك نفس المساحة مع البقية */
+    position: relative;
+    border-radius: 20px;
+    background-size: cover; /* تغطية كاملة للصورة */
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer; /* مؤشر عند المرور */
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* الكرت النشط يظهر أكبر ويبرز */
+.offer-card.active {
+    flex: 4; /* يشغل مساحة أكبر */
+    z-index: 100;
+    filter: brightness(1) grayscale(0);
+    transform: scale(1.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    border-radius: 20px;
+border: 2px solid var(--blue-light);
+}
+
+.offer-card::before {
+    content: ''; 
+    position: absolute; 
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 20%, transparent); /* تدرج الظل على الصورة */
+    z-index: 2;
+}
+
+.offer-content {
+    position: relative;
+    z-index: 3; 
+    padding: 40px;
+    top: 90px;
+    width: 100%; 
+    opacity: 0; 
+    transform: translateY(30px);
+    transition: 0.4s 0.3s;
+}
+
+.offer-card.active .offer-content { 
+    opacity: 1; 
+    transform: translateY(0);
+}
+
+.offer-content h2 { 
+    font-size: 1.8rem; 
+    margin-bottom: 5px; 
+    color:white;
+}
+
+.offer-content p {
+    font-size: 1.1rem; 
+    max-width: 600px; 
+    margin-bottom: 10px; 
+    opacity: 0.9; 
+}
+
+/* صندوق الأسعار */
+.price-box { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin-bottom: 20px; 
+}
+
+.old-p { 
+    text-decoration: line-through; 
+    opacity: 0.6; 
+    font-size: 1.2rem;
+}
+
+.new-p { 
+    font-size: 2.2rem; 
+    font-weight: 500; 
+    color: var(--white); 
+}
+
+/* زر الحجز */
+.btn-claim {
+    padding: 12px 35px; 
+background: var(--blue-light);
+    border: none; 
+    border-radius: 8px; 
+    color: #fff;
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: 0.3s;
+}
+
+.btn-claim:hover { 
+   
+    transform: translateY(-3px); 
+}
+
+/* ========================
+   العداد التنازلي
+   ======================== */
+.timer-wrap {
+    margin: 100px 5%; 
+    padding: 50px;
+    background:#4a2c2a;
+    border-radius: 30px; 
+    border: 1px solid #2e1c1a;
+    backdrop-filter: blur(10px);
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 40px;
+}
+
+.timer-grid { display: flex; gap: 15px; }
+.t-slot {
+    background: #2e1c1a;
+    width: 100px; 
+    height: 100px;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center; 
+    border-radius: 15px; 
+   border: 1px solid #4a2c2a;
+}
+
+.t-slot h2 { 
+    color: var(--accent-gold); 
+    font-size: 2rem; 
+}
+
+.t-slot span { 
+    font-size: 0.8rem; 
+    opacity: 0.7; 
+}
+
+/* ========================
+   ميزات العروض (Features)
+   ======================== */
+.features {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px; 
+    padding: 0 5% 100px;
+}
+
+.f-card {
+    background: #4a2c2a; 
+    padding: 40px; 
+    border-radius: 25px;
+    text-align: center; 
+        color: #f3e6d4;
+
+    border: 1px solid rgba(195, 227, 8, 0.692); 
+    transition: 0.3s;
+}
+
+.f-card:hover { 
+    transform: translateY(-10px); 
+    background: #2e1c1a;
+  
+    border-color: var(--blue-light);
+
+}
+.f-card:hover .f-icon {
+    background: #4a2c2a;
+    color: #f3e6d4;
+    box-shadow: 0 5px 15px #2e1c1a;
+}
+.f-icon {
+    width: 60px; 
+    height: 60px; 
+background:   #2e1c1a;
+color: #f3e6d4;
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    margin: 0 auto 20px; 
+    font-size: 1.5rem;
+}
+
+/* ========================
+   استجابة الشاشة (Responsive)
+   ======================== */
+@media (max-width: 1150px) {
+    .offers-container { height: 500px;  }
+    .offer-content h2 { font-size: 1.8rem; }
+    .timer-wrap{
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    header { padding: 10px 5%; }
+    .logo { font-size: 1.1rem; }
+    
+    .offers-container {
+        flex-direction: column; 
+        height: 700px;
+        padding: 40px 20px;
+        gap: 2px; 
+    }
+
+    .offer-card {
+        width: 100%;
+        height: 120px; 
+        border-radius: 15px;
+        filter: brightness(0.6);
+    }
+
+    .offer-card.active {
+        height: 480px; 
+        transform: scale(1.06); 
+        filter: brightness(1);
+    }
+
+    .offer-content { padding: 25px; }
+    .offer-content h2 { font-size: 1.5rem; }
+    .offer-content p { font-size: 0.9rem; }
+
+    .timer-wrap { padding: 30px; flex-direction: column; text-align: center; }
+    .timer-grid { justify-content: center; }
+    .t-slot { width: 70px; height: 70px; }
+    .t-slot h2 { font-size: 1.3rem; }
+}
+
+@media (max-width: 465px) {
+    header { padding: 10px 5%; }
+    .logo { font-size: 1.1rem; }
+
+    .offers-container {
+        flex-direction: column; 
+        height: 700px;
+        padding: 40px 20px;
+        gap: 2px; 
+    }
+
+    .offer-card {
+        width: 100%;
+        height: 120px; 
+        border-radius: 15px;
+        filter: brightness(0.6);
+    }
+
+    .offer-card.active {
+        height: 480px; 
+        transform: scale(1.06); 
+        filter: brightness(1);
+    }
+
+    .offer-content { padding: 15px; }
+    .offer-content h2 { font-size: 1.5rem; }
+    .offer-content p { font-size: 0.9rem; }
+
+    .timer-wrap { padding: 30px; flex-direction: column; text-align: center; }
+    .timer-grid { justify-content: center; }
+    .t-slot { width: 55px; height: 55px; }
+    .t-slot h2 { font-size: 1.1rem; }
+}
+
+/* ========================
+   تأثيرات الظهور التدريجي
+   ======================== */
+.reveal { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: 0.8s ease-out; 
+}
+.reveal.active-reveal { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+

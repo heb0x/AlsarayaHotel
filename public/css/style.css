@@ -1,0 +1,775 @@
+﻿/* ============================================
+   style.css - ملف CSS الموحد لجميع صفحات الأدمن
+   ============================================ */
+
+/* استيراد الخط */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+/* ========== إعدادات أساسية ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #4a2c2a;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========== السايد بار (ثابت) ========== */
+.sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: #4a2c2a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #96806c;
+}
+
+.sidebar-header h2 {
+    color: #f3e6d4;
+    font-size: 1.3rem;
+}
+
+.sidebar-header h2 i {
+    color: #d4af37;
+    margin-left: 8px;
+}
+
+/* قائمة الروابط */
+.sidebar-menu {
+    list-style: none;
+    padding: 20px 15px;
+    flex: 1;
+}
+
+.sidebar-menu li {
+    margin-bottom: 10px;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: #f3e6d4;
+    text-decoration: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu li a i {
+    margin-left: 10px;
+    width: 25px;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    background-color: #96806c;
+    color: white;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+}
+
+/* زر تسجيل الخروج في الأسفل */
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid #96806c;
+    margin-top: auto;
+}
+
+.sidebar-footer a {
+    display: block;
+    padding: 12px 20px;
+    color: #f3e6d4;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-footer a i {
+    margin-left: 10px;
+}
+
+.sidebar-footer a:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* ========== المحتوى الرئيسي ========== */
+.main-content {
+    flex: 1;
+    margin-right: 280px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* ========== عنوان الصفحة ========== */
+.page-title {
+    font-size: 28px;
+    color: #4a2c2a;
+    margin-bottom: 30px;
+    border-right: 4px solid #d4af37;
+    padding-right: 15px;
+    display: inline-block;
+}
+
+/* ========== الكروت (الإحصائيات) ========== */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.card-info h3 {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.card-info h1 {
+    font-size: 32px;
+    color: #4a2c2a;
+}
+
+.card-icon i {
+    font-size: 40px;
+    color: #96806c;
+    background: #f3e6d4;
+    padding: 15px;
+    border-radius: 50%;
+}
+
+/* ========== النماذج (Forms) ========== */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    max-width: 800px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #4a2c2a;
+}
+
+.form-group label i {
+    color: #d4af37;
+    margin-left: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+/* صف الأسعار (سعر أصلي + سعر بعد التخفيض) */
+.price-row {
+    display: flex;
+    gap: 20px;
+}
+
+.price-row .form-group {
+    flex: 1;
+}
+
+/* تلميح السعر */
+.price-hint {
+    font-size: 0.75rem;
+    color: #96806c;
+    margin-top: 5px;
+}
+
+/* ========== الأزرار ========== */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn i {
+    margin-left: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4a2c2a, #2e1c1a);
+    color: #f3e6d4;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #96806c, #4a2c2a);
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-warning {
+    background-color: #f39c12;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #e67e22;
+}
+
+/* ========== الجداول ========== */
+.table-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: #4a2c2a;
+    color: #f3e6d4;
+    font-weight: 500;
+}
+
+table th i {
+    color: #d4af37;
+    margin-left: 8px;
+}
+
+table tr:hover {
+    background-color: #f9f9f9;
+}
+
+.room-img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ========== التنبيهات ========== */
+.alert {
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* ========== شبكة الخدمات (Checkboxes) ========== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+    padding: 15px;
+    background: #f9f6f2;
+    border-radius: 10px;
+    border: 1px solid #f3e6d4;
+}
+
+/* تلميح الخصم */
+.discount-hint {
+    background: #f3e6d4;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #4a2c2a;
+    text-align: center;
+}
+
+.discount-hint i {
+    color: #d4af37;
+    margin-left: 5px;
+}
+
+/* ========== قسم الترحيب ========== */
+.welcome-section {
+    background: linear-gradient(135deg, #4a2c2a, #96806c);
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    color: #f3e6d4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.welcome-text h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.welcome-text h2 i {
+    margin-left: 10px;
+    color: #d4af37;
+}
+
+.welcome-text p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.welcome-date {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+}
+
+.welcome-date i {
+    margin-left: 8px;
+    color: #d4af37;
+}
+ .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #4a2c2a; }
+        .form-group label i { color: #d4af37; margin-left: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        
+        .price-row { display: flex; gap: 20px; }
+        .price-row .form-group { flex: 1; }
+        
+        .discount-hint {
+            background: #f3e6d4;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #4a2c2a;
+            text-align: center;
+        }
+        .discount-hint i { color: #d4af37; margin-left: 5px; }
+        
+        .btn-primary { background: #4a2c2a; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; }
+        .btn-primary:hover { background: #96806c; }
+/* ========== آخر الحجوزات ========== */
+.recent-section {
+    margin-top: 40px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.recent-section h3 {
+    color: #4a2c2a;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f3e6d4;
+}
+
+.recent-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recent-table th, .recent-table td {
+    padding: 12px;
+    text-align: right;
+    border-bottom: 1px solid #f3e6d4;
+}
+
+.recent-table th {
+    background: #f3e6d4;
+    color: #4a2c2a;
+}
+
+.status-approved {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* ========== أزرار التحديث والمؤشرات ========== */
+.refresh-btn {
+    background: #4a2c2a;
+    color: #f3e6d4;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.refresh-btn:hover {
+    background: #96806c;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3e6d4;
+    border-top: 4px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========== ملاحظة معلومات ========== */
+.info-note {
+    background: #f3e6d4;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #4a2c2a;
+    font-size: 0.85rem;
+}
+
+.info-note i {
+    color: #d4af37;
+    margin-left: 8px;
+}
+
+/* ========== أزرار الإجراءات في الجداول ========== */
+.action-btns a {
+    margin-left: 5px;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* ========== روابط المرفقات ========== */
+.attachment-link {
+    font-size: 18px;
+    color: #3498db;
+    margin: 0 5px;
+    text-decoration: none;
+}
+
+.attachment-link:hover {
+    color: #1a2a3a;
+}
+
+/* ========== ألوان الحالات ========== */
+.status-pending {
+    color: #f39c12;
+    font-weight: bold;
+    background: #fef5e7;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ========== استجابة للشاشات الصغيرة ========== */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+    
+    .main-content {
+        margin-right: 0;
+        padding: 20px;
+    }
+    
+    body {
+        flex-direction: column;
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-container {
+        padding: 20px;
+    }
+    
+    .price-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+ 
+        .price-row, .date-row, .stay-row, .room-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .price-row .form-group, .date-row .form-group, .stay-row .form-group, .room-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .info-note {
+            background: #f3e6d4;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: #4a2c2a;
+        }
+        .info-note i {
+            color: #d4af37;
+            margin-left: 5px;
+        }
+        .section-divider {
+            border-top: 1px dashed #ddd;
+            margin: 20px 0 15px;
+            padding-top: 10px;
+        }
+        .section-title-small {
+            font-weight: bold;
+            color: #4a2c2a;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .section-title-small i {
+            color: #d4af37;
+            margin-left: 5px;
+        }
+   
+.service-checkbox {
+    display: flex;
+    /* align-items: flex-start; */
+    gap: 8px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    transition: 0.2s;
+     flex-direction: row;
+}
+
+.service-checkbox:hover {
+    background: #f3e6d4;
+}
+
+.service-checkbox input {
+     width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #4a2c2a;
+    margin: 0;
+
+    order: 0; /* الـ input يكون أول عنصر */
+}
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+            padding: 15px;
+            background: #f9f6f2;
+            border-radius: 10px;
+            border: 1px solid #f3e6d4;
+        }
+        .service-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        .service-checkbox:hover {
+            background: #f3e6d4;
+        }
+        .service-checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .price-hint {
+            font-size: 0.75rem;
+            color: #96806c;
+            margin-top: 5px;
+        }
+        .current-image {
+            margin-bottom: 15px;
+        }
+        .current-image img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+  
+        .price-row, .date-row, .stay-row, .room-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .price-row .form-group, .date-row .form-group, .stay-row .form-group, .room-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .info-note {
+            background: #f3e6d4;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: #4a2c2a;
+        }
+        .info-note i {
+            color: #d4af37;
+            margin-left: 5px;
+        }
+        .section-divider {
+            border-top: 1px dashed #ddd;
+            margin: 20px 0 15px;
+            padding-top: 10px;
+        }
+        .section-title-small {
+            font-weight: bold;
+            color: #4a2c2a;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .section-title-small i {
+            color: #d4af37;
+            margin-left: 5px;
+        }
+        .current-image {
+            margin-bottom: 15px;
+        }
+        .current-image img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+   
